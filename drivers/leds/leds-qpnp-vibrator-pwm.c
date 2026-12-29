@@ -38,6 +38,8 @@
 #define QPNP_VIB_MAX_PLAY_MS		15000
 #define QPNP_VIB_OVERDRIVE_PLAY_MS	30
 
+/* The motor goes silent at 60 */
+#define QPNP_VIB_MIN_INTENSITY		65
 #define QPNP_VIB_MAX_INTENSITY		100
 
 struct vib_pwm_chip {
@@ -353,7 +355,7 @@ static ssize_t qpnp_vib_store_intensity(struct device *dev,
 	if (ret < 0)
 		return ret;
 
-	if (val > QPNP_VIB_MAX_INTENSITY)
+	if (val < QPNP_VIB_MIN_INTENSITY || val > QPNP_VIB_MAX_INTENSITY)
 		return -EINVAL;
 
 	mutex_lock(&chip->lock);
